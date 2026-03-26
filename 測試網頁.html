@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>整體造型品牌｜淬煉您的獨特美學</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: #fafafa;
+  overflow-x: hidden;
+}
+
+/* 3D Canvas */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* Loading */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Accordion */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Loading -->
+<div id="loader">
+  <svg width="80" height="80" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="40" stroke="#d4af37" stroke-width="2" fill="none">
+      <animate attributeName="stroke-dasharray" from="0,251" to="251,0" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </svg>
+</div>
+
+<!-- HERO -->
+<section class="h-screen flex flex-col justify-center items-center text-center px-6">
+  <h1 class="text-5xl md:text-7xl font-bold mb-6" style="font-family: 'Playfair Display', serif;">
+    淬煉您的獨特美學
+  </h1>
+  <p class="text-lg md:text-xl text-gray-600 max-w-xl">
+    將專業造型、個人風格與質感生活融合，打造屬於你的高端魅力形象。
+  </p>
+</section>
+
+<!-- Founder -->
+<section class="py-20 px-6 md:px-20 grid md:grid-cols-2 gap-10 items-center">
+  <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=1000" class="rounded-3xl shadow-xl">
+  <div>
+    <h2 class="text-3xl mb-4 font-bold">技術總監</h2>
+    <p class="text-gray-600 leading-relaxed">
+      我始終相信，美不是被定義，而是被發現。<br><br>
+      從基礎彩妝到整體造型設計，每一次的創作，都是一次深入理解個人特質的過程。
+      多年來，我協助無數女性找到屬於自己的光芒——不是改變，而是放大本來就存在的美。
+    </p>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="py-20 px-6 md:px-20">
+  <h2 class="text-4xl text-center mb-12 font-bold">服務項目</h2>
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="bg-white p-8 rounded-3xl shadow-lg">
+      <h3 class="text-xl mb-3 font-semibold">專業彩妝</h3>
+      <p class="text-gray-600">精緻底妝與高級妝感設計，提升整體質感。</p>
+    </div>
+    <div class="bg-white p-8 rounded-3xl shadow-lg">
+      <h3 class="text-xl mb-3 font-semibold">髮型設計</h3>
+      <p class="text-gray-600">依臉型與氣質打造專屬髮型風格。</p>
+    </div>
+    <div class="bg-white p-8 rounded-3xl shadow-lg">
+      <h3 class="text-xl mb-3 font-semibold">形象穿搭</h3>
+      <p class="text-gray-600">從服裝到整體風格全面升級。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="py-20 px-6 md:px-20 bg-gray-50">
+  <h2 class="text-4xl text-center mb-12 font-bold">服務流程</h2>
+  <div class="grid md:grid-cols-3 gap-8 text-center">
+    <div>
+      <h3 class="text-xl font-semibold mb-2">1. 諮詢</h3>
+      <p class="text-gray-600">深入了解需求與個人風格。</p>
+    </div>
+    <div>
+      <h3 class="text-xl font-semibold mb-2">2. 設計</h3>
+      <p class="text-gray-600">量身打造專屬造型方案。</p>
+    </div>
+    <div>
+      <h3 class="text-xl font-semibold mb-2">3. 轉化</h3>
+      <p class="text-gray-600">完整呈現高端精緻造型。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<section class="py-20 px-6 md:px-20">
+  <h2 class="text-4xl text-center mb-12 font-bold">作品集</h2>
+  <div class="columns-2 md:columns-3 gap-4 space-y-4">
+    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9" class="rounded-xl">
+    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9" class="rounded-xl">
+    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" class="rounded-xl">
+    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330" class="rounded-xl">
+    <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8" class="rounded-xl">
+    <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c" class="rounded-xl">
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-20 px-6 md:px-20 bg-gray-50">
+  <h2 class="text-4xl text-center mb-12 font-bold">學員見證</h2>
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="bg-white p-6 rounded-2xl shadow">真的改變我對自己的看法，超有自信！</div>
+    <div class="bg-white p-6 rounded-2xl shadow">技術很細膩，服務體驗非常高級。</div>
+    <div class="bg-white p-6 rounded-2xl shadow">完全客製化，真的有被重視的感覺。</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-20 px-6 md:px-20">
+  <h2 class="text-4xl text-center mb-12 font-bold">常見問題</h2>
+
+  <div class="space-y-4 max-w-2xl mx-auto">
+    <div>
+      <button class="w-full text-left font-semibold" onclick="toggleAccordion(this)">需要提前預約嗎？</button>
+      <div class="accordion-content">建議提前預約以確保時段。</div>
+    </div>
+    <div>
+      <button class="w-full text-left font-semibold" onclick="toggleAccordion(this)">可以客製風格嗎？</button>
+      <div class="accordion-content">完全依照個人需求設計。</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="py-20 text-center px-6">
+  <h2 class="text-4xl mb-6 font-bold">立即預約</h2>
+  <a href="https://page.line.me/779bfotd?oat_content=url&openQrModal=true"
+     class="bg-black text-white px-8 py-4 rounded-full inline-block">
+     LINE 預約
+  </a>
+</section>
+
+<!-- Footer -->
+<footer class="py-10 text-center text-gray-600">
+  台中市中區中山路27號9樓<br>
+  04-2229-3933
+</footer>
+
+<script>
+// Loader safety
+setTimeout(()=>{
+  document.getElementById("loader").style.display = "none";
+},3000);
+
+// Accordion
+function toggleAccordion(btn){
+  const content = btn.nextElementSibling;
+  content.style.maxHeight = content.style.maxHeight ? null : content.scrollHeight + "px";
+}
+
+// Three.js Background
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1,1000);
+const renderer = new THREE.WebGLRenderer({alpha:true});
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const geometry = new THREE.SphereGeometry(5,32,32);
+const material = new THREE.MeshBasicMaterial({color:0xf5e6cc, wireframe:true});
+const sphere = new THREE.Mesh(geometry, material);
+scene.add(sphere);
+
+camera.position.z = 10;
+
+function animate(){
+  requestAnimationFrame(animate);
+  sphere.rotation.x += 0.002;
+  sphere.rotation.y += 0.002;
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+
+</body>
+</html>
